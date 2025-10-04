@@ -1,5 +1,5 @@
 //
-// Created by Syed Mehran Ahmed
+// Created by Mohammad Musa
 //
 
 #ifndef RUBIKS_CUBE_SOLVER_PATTERNDATABASE_H

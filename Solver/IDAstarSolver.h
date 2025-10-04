@@ -1,10 +1,10 @@
 //
-// Created by Syed Mehran Ahmed
+// Created by Mohammad Musa
 //
 
 #include<bits/stdc++.h>
 #include "../Model/RubiksCube.h"
-//#include "../Model/PatternDatabase/PatternDatabase.h"
+// #include "../Model/PatternDatabase/PatternDatabase.h"
 #include "../PatternDatabases/CornerPatternDatabase.h"
 
 #ifndef RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H
@@ -110,3 +110,6 @@ public:
 };
 
 #endif //RUBIKS_CUBE_SOLVER_IDASTARSOLVER_H
+
+
+
