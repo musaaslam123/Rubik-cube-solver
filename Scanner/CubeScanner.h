@@ -5,6 +5,7 @@
 #include <vector>
 #include <map>
 #include <iostream>
+#include<optional>
 #include "../Model/RubiksCube.h"
 
 using namespace std;
@@ -34,6 +35,24 @@ private:
     bool validateCube(const RubiksCube& cube);
     bool validateColorCount(const vector<vector<vector<RubiksCube::COLOR>>>& cubeGrid);
     bool validateCenterColors(const vector<vector<vector<RubiksCube::COLOR>>>& cubeGrid);
+
+    // new
+    // --- new members for calibration-based classification ---
+    bool hasCalib = false;
+    std::map<RubiksCube::COLOR, cv::Vec3f> refLab; // per-color Lab reference means
+
+    // Build 3x3 ROIs centered on screen based on boxSize and frame size
+    std::vector<cv::Rect> make3x3Grid(const cv::Size& sz) const;
+
+    // Interactive one-time per-run calibration (WHITE, YELLOW, RED, ORANGE, GREEN, BLUE)
+    bool interactiveCalibrate();
+
+    // Classify a tile by nearest calibrated Lab color
+    RubiksCube::COLOR classifyROI_Lab(const cv::Mat& bgr, const cv::Rect& roi) const;
+
+    // Utilities for Lab mean and distance
+    static cv::Vec3f roiMeanLab(const cv::Mat& bgr, const cv::Rect& roi);
+    static float deltaE76(const cv::Vec3f& a, const cv::Vec3f& b);
 };
 
 #endif //CUBESCANNER_H
